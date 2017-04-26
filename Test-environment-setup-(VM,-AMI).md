@@ -4,7 +4,7 @@
 
 The Virtual machines should be prepared firstly, Avocado will directly use them.
 
-#### cmdline example
+#### Cmdline example
 
 ```
 sudo avocado --show all run scylla-artifacts.py --vm-domain centos7 --vm-cleanup --vm-username root --vm-hostname 192.168.122.xx --vm-password xxxxxx --xunit "$WORKSPACE/results.xml" --job-results-dir "$WORKSPACE" --multiplex scylla-artifacts.yaml
@@ -58,5 +58,19 @@ AWS auth should be prepared.
 ```
 $ ls ~/.aws
 config          credentials
+```
+
+#### Cmdline example
+
+```
+avocado run scylla-artifacts.py --ec2-ami-id $scylla_ami_id --ec2-ami-distro-type el --ec2-login-timeout 300 --ec2-ami-username centos --ec2-security-group-ids sg-c5e1f7a0 --ec2-subnet-id subnet-ec4a72c4 --ec2-instance-type $ec2_instance_type --xunit "$WORKSPACE/$ec2_instance_type.results.xml" --job-results-dir "$WORKSPACE" --multiplex scylla-artifacts.yaml
+
+EC2 related parameters:
+--ec2-ami-id $scylla_ami_id
+--ec2-ami-distro-type el --ec2-login-timeout 300
+--ec2-ami-username centos
+--ec2-security-group-ids sg-c5e1f7a0
+--ec2-subnet-id subnet-ec4a72c4
+--ec2-instance-type $ec2_instance_type
 ```
 
