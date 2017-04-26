@@ -17,12 +17,12 @@
 
 # sudo edit ubuntu16
 
-
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
       <source file='/var/lib/libvirt/images/ubuntu16.04.disk2.qcow2'/>
       <target dev='vdb' bus='virtio'/>
     </disk>
+
 4. restart vm check the second disk is identified
 
 # fdisk -l
@@ -33,4 +33,11 @@
 ## AMI instance
 
 #### Instance is created by [avocado-ec2](https://github.com/avocado-framework/avocado-ec2)
+
+AWS auth should be prepared.
+
+```
+$ ls ~/.aws
+config          credentials
+```
 
