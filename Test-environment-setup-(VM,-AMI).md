@@ -18,6 +18,9 @@ Virual machine related parameters:
 ```
 
 #### Added second disk to virtual machine
+
+The second disk is used for raid setup, 15G.
+
 [RHEL, virtual guide: 21.26. ADDING MULTIFUNCTION PCI DEVICES TO KVM GUEST VIRTUAL MACHINES](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/7/html/Virtualization_Deployment_and_Administration_Guide/sect-Editing_a_guest_virtual_machines_configuration_file-Adding_multifunction_PCI_devices_to_KVM_guest_virtual_machines.html)
 
 ```
