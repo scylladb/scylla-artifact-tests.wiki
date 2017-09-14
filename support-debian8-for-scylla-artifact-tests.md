@@ -28,7 +28,7 @@ debian8 vm setup:
 PermitRootLogin yes
 
 2. 5. install basic package (ifconfig)
-`apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev`
+`apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m`
 
 2. install avocado requestments
 
@@ -41,6 +41,24 @@ pip install avocado-framework==36.4
 ```
 
 4. update timezone (Israel)
+```
 root@debian:/etc# cat /etc/timezone 
 Asia/Jerusalem
+```
 
+5. setup second disk
+
+```
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/var/lib/libvirt/images/debian9.qcow2'/>
+      <target dev='hda' bus='ide'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='0'/>
+    </disk>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='qcow2'/>
+      <source file='/var/lib/libvirt/images/debian9.disk2.qcow2'/>
+      <target dev='hdb' bus='ide'/>
+      <address type='drive' controller='0' bus='0' target='0' unit='1'/>
+    </disk>
+```
