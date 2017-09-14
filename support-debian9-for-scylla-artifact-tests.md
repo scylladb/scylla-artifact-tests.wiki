@@ -79,5 +79,7 @@ Asia/Jerusalem
 
 ### Add Jenkins jobs
 
+```
 copy job/scylla-t-debian8-deb-test -> job/scylla-t-debian9-deb-test
 copy job/scylla-2.0-debian8-deb-test -> job/scylla-2.0-debian9-deb-test
+```
