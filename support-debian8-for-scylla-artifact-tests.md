@@ -32,3 +32,7 @@ The requirements files can be found in avocado repo
 
 3. install avocado
 `pip install avocado-framework==36.4`
+
+4. update timezone (Israel)
+
+5. install basic package (ifconfig)
