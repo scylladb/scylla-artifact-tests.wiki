@@ -31,7 +31,10 @@ PermitRootLogin yes
 2. apt-get upgrade
 
 3. 5. install basic package (ifconfig)
-`apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m`
+```
+apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m
+apt-get install software-properties-common sudo curl
+```
 
 4. install avocado requestments
 
@@ -69,3 +72,7 @@ Asia/Jerusalem
 8. create snapshot
 
 `virsh snapshot-create-as --domain debian8 --name debian8-orig`
+
+
+copy job/scylla-t-debian8-deb-test -> job/scylla-t-debian9-deb-test
+copy job/scylla-2.0-debian8-deb-test -> job/scylla-2.0-debian9-deb-test
