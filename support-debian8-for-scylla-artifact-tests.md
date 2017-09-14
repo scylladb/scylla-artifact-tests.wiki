@@ -34,6 +34,7 @@ PermitRootLogin yes
 ```
 apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m
 apt-get install software-properties-common sudo curl
+apt-get install openjdk-8-jre-headless
 ```
 
 4. install avocado requestments
