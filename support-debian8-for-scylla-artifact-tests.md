@@ -25,14 +25,21 @@ debian8 vm setup:
 ==============
 1. comment `PermitRootLogin` in /etc/ssh/sshd_config, otherwise root can't login
 `#PermitRootLogin without-password`
+PermitRootLogin yes
 
 2. install avocado requestments
 `pip install -r requirements.txt`
 The requirements files can be found in avocado repo
 
 3. install avocado
-`pip install avocado-framework==36.4`
+```
+apt-get install python-pip
+pip install avocado-framework==36.4
+```
 
 4. update timezone (Israel)
+root@debian:/etc# cat /etc/timezone 
+Asia/Jerusalem
 
 5. install basic package (ifconfig)
+apt-get install python-pip vim gcc
