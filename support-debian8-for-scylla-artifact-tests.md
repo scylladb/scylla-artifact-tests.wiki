@@ -67,3 +67,5 @@ Asia/Jerusalem
 ```
 
 8. create snapshot
+
+`virsh snapshot-create-as --domain debian8 --name debian8-orig`
