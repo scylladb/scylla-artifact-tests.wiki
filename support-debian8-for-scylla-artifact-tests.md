@@ -4,6 +4,7 @@ The vm is installed in huginn, and I will add a jenkins job later (as centos-7.3
 
 install_debian.sh
 =============
+```
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian8.qcow2 20G
 # virt-install \
         --name debian8 \
@@ -17,17 +18,17 @@ install_debian.sh
         --console pty,target_type=serial \
         --location 'http://ftp.nl.debian.org/debian/dists/jessie/main/installer-amd64/' \
         --extra-args 'console=ttyS0,115200n8 serial'
-
+```
 Set root partition to ``XFS`` format
 
 debian8 vm setup:
 ==============
 1. comment `PermitRootLogin` in /etc/ssh/sshd_config, otherwise root can't login
-#PermitRootLogin without-password
+`#PermitRootLogin without-password`
 
 2. install avocado requestments
-pip install -r requirements.txt     
+`pip install -r requirements.txt`
 The requirements files can be found in avocado repo
 
 3. install avocado
-pip install avocado-framework==36.4
+`pip install avocado-framework==36.4`
