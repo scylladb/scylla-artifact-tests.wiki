@@ -27,9 +27,12 @@ debian8 vm setup:
 `#PermitRootLogin without-password`
 PermitRootLogin yes
 
+2. 5. install basic package (ifconfig)
+`apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev`
+
 2. install avocado requestments
-`pip install -r requirements.txt`
-The requirements files can be found in avocado repo
+
+`pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts/requirements.txt`
 
 3. install avocado
 ```
@@ -41,5 +44,3 @@ pip install avocado-framework==36.4
 root@debian:/etc# cat /etc/timezone 
 Asia/Jerusalem
 
-5. install basic package (ifconfig)
-apt-get install python-pip vim gcc
