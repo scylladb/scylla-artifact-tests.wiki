@@ -6,6 +6,7 @@ install_debian.sh
 =============
 ```
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian8.qcow2 20G
+# sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian8.disk2.qcow2 15G
 # virt-install \
         --name debian8 \
         --ram 4096 \
@@ -51,13 +52,13 @@ Asia/Jerusalem
 ```
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
-      <source file='/var/lib/libvirt/images/debian9.qcow2'/>
+      <source file='/var/lib/libvirt/images/debian8.qcow2'/>
       <target dev='hda' bus='ide'/>
       <address type='drive' controller='0' bus='0' target='0' unit='0'/>
     </disk>
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
-      <source file='/var/lib/libvirt/images/debian9.disk2.qcow2'/>
+      <source file='/var/lib/libvirt/images/debian8.disk2.qcow2'/>
       <target dev='hdb' bus='ide'/>
       <address type='drive' controller='0' bus='0' target='0' unit='1'/>
     </disk>
