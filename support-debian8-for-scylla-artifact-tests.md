@@ -28,26 +28,28 @@ debian8 vm setup:
 `#PermitRootLogin without-password`
 PermitRootLogin yes
 
-2. 5. install basic package (ifconfig)
+2. apt-get upgrade
+
+3. 5. install basic package (ifconfig)
 `apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m`
 
-2. install avocado requestments
+4. install avocado requestments
 
 `pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts/requirements.txt`
 
-3. install avocado
+5. install avocado
 ```
 apt-get install python-pip
 pip install avocado-framework==36.4
 ```
 
-4. update timezone (Israel)
+6. update timezone (Israel)
 ```
 root@debian:/etc# cat /etc/timezone 
 Asia/Jerusalem
 ```
 
-5. setup second disk
+7. setup second disk
 
 ```
     <disk type='file' device='disk'>
@@ -63,3 +65,5 @@ Asia/Jerusalem
       <address type='drive' controller='0' bus='0' target='0' unit='1'/>
     </disk>
 ```
+
+8. create snapshot
