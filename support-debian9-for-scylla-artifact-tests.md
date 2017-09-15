@@ -1,12 +1,15 @@
 ## machine & jenkins job
 
-The vm is installed in huginn, and I will add a jenkins job later (as centos-7.3)
+The vm is installed on `@Huginn`, an Jenkins jobs (artifact-tests) need to be added (as scylla-2.0-centos-rpm-test, scylla-2.0-debian8-deb-test)
 
-#### install_debian.sh
+#### Install debian9 vm
 
 ```
+1. create disks for vm
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian9.qcow2 20G
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian9.disk2.qcow2 15G
+
+2. manually network install
 # virt-install \
         --name debian9 \
         --ram 4096 \
@@ -19,6 +22,10 @@ The vm is installed in huginn, and I will add a jenkins job later (as centos-7.3
         --console pty,target_type=serial \
         --location 'http://ftp.nl.debian.org/debian/dists/stretch/main/installer-amd64/' \
         --extra-args 'console=ttyS0,115200n8 serial'
+details:
+- choose Israel timezone (same as Huginn)
+- choose `mirror.isoc.org.il` archive mirror
+
 ```
 
 ### debian9 vm setup:
@@ -29,11 +36,11 @@ The vm is installed in huginn, and I will add a jenkins job later (as centos-7.3
 PermitRootLogin yes
 ```
 
-2. 5. install basic package (ifconfig)
+2. install basic package
 ```
-apt-get install sudo
-apt-get install python-pip vim gcc git pkg-config libvirt-dev libxml-dev w3m
-apt-get install software-properties-common sudo curl
+apt-get install sudo vim gcc git w3m curl
+apt-get install python-pip pkg-config libvirt-dev libxml-dev 
+apt-get install software-properties-common  
 apt-get install openjdk-8-jre-headless
 ```
 
@@ -41,7 +48,9 @@ apt-get install openjdk-8-jre-headless
 
 4. install avocado requestments
 
-`pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts/requirements.txt`
+```
+pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts/requirements.txt
+``
 
 5. install avocado
 ```
@@ -57,6 +66,7 @@ Asia/Jerusalem
 
 7. setup second disk
 
+Existing xml of root disk:
 ```
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
@@ -64,6 +74,10 @@ Asia/Jerusalem
       <target dev='hda' bus='ide'/>
       <address type='drive' controller='0' bus='0' target='0' unit='0'/>
     </disk>
+```
+
+Add following config for second disk:
+```
     <disk type='file' device='disk'>
       <driver name='qemu' type='qcow2'/>
       <source file='/var/lib/libvirt/images/debian9.disk2.qcow2'/>
@@ -72,14 +86,17 @@ Asia/Jerusalem
     </disk>
 ```
 
-8. create snapshot
+8. create snapshot, Jenkins job will recover vm to the clean point at the beginning of real tests.
 
-`virsh snapshot-create-as --domain debian9 --name debian9-orig`
+```
+virsh snapshot-create-as --domain debian9 --name debian9-orig
+```
 
-
-### Add Jenkins jobs
+### Add new Jenkins jobs for debian9
 
 ```
 copy job/scylla-t-debian8-deb-test -> job/scylla-t-debian9-deb-test
 copy job/scylla-2.0-debian8-deb-test -> job/scylla-2.0-debian9-deb-test
+
+update the trigger configs
 ```
