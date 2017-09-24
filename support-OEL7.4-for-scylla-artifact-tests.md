@@ -59,7 +59,9 @@ pip install avocado-framework==36.4
 
 8. update timezone (Israel)
 
-9. setup second disk
+9. disable Selinux in /etc/selinux/config
+
+10. setup second disk
 
 Existing xml of root disk:
 ```
