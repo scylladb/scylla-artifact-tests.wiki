@@ -32,6 +32,10 @@ axel http://mirrors.kernel.org/oracle/OL7/u4/x86_64/OracleLinux-R7-U4-Server-x86
 # ip link
 # dhclient ens2
 # yum install net-tools
+# vim /etc/sysconfig/network-scripts/ifcfg-ens2
+...
+ONBOOT=yes
+
 ```
 
 4. epel setup
