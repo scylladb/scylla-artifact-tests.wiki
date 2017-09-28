@@ -53,7 +53,7 @@ ONBOOT=yes
 
 ```
 pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts/requirements.txt
-``
+```
 
 7. install avocado
 ```
@@ -100,4 +100,15 @@ copy job/scylla-t-rhel7.3-deb-test -> job/scylla-t-oel7.4-deb-test
 copy job/scylla-2.0-rhel7.3-deb-test -> job/scylla-2.0-oel7.4-deb-test
 
 update the trigger configs
+```
+
+## more
+
+#### fix urllib3 conflict
+- https://github.com/scylladb/scylla/issues/2850
+- problem: fail to install python-urllib3 by yum, it's conflicted with existing urllib3 that's installed by pip
+- fix by:
+```
+pip uninstalled urllib3
+yum install python-urllib3
 ```
