@@ -30,11 +30,19 @@ details:
 
 ### debian9 vm setup:
 
-1. comment `PermitRootLogin` in /etc/ssh/sshd_config, otherwise root can't login
+1. 
+1.1 comment `PermitRootLogin` in /etc/ssh/sshd_config, otherwise root can't login
 ```
 #PermitRootLogin without-password
 PermitRootLogin yes
 ```
+
+1.2 disable apt-dail timer
+
+root@debian9:~# systemctl disable apt-daily-upgrade.timer
+Removed /etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer.
+root@debian9:~# systemctl disable apt-daily.timer
+Removed /etc/systemd/system/timers.target.wants/apt-daily.timer.
 
 2. install basic package
 ```
