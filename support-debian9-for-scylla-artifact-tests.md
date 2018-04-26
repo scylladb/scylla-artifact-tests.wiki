@@ -47,7 +47,8 @@ Removed /etc/systemd/system/timers.target.wants/apt-daily.timer.
 2. install basic package
 ```
 apt-get install sudo vim gcc git w3m curl
-apt-get install python-pip pkg-config libvirt-dev libxml-dev 
+apt-get install python-pip pkg-config libvirt-dev libxml-dev python-dev libffi-dev
+apt-get install python-mysqldb 
 apt-get install software-properties-common  
 apt-get install openjdk-8-jre-headless
 ```
