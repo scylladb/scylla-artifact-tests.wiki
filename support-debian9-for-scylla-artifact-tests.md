@@ -4,12 +4,16 @@ The vm is installed on `@Huginn`, an Jenkins jobs (artifact-tests) need to be ad
 
 #### Install debian9 vm
 
-```
 1. create disks for vm
+
+```
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian9.qcow2 20G
 # sudo qemu-img create -f qcow2 /var/lib/libvirt/images/debian9.disk2.qcow2 15G
+```
 
 2. manually network install
+
+```
 # virt-install \
         --name debian9 \
         --ram 4096 \
@@ -32,6 +36,7 @@ details:
 
 1. 
 1.1 comment `PermitRootLogin` in /etc/ssh/sshd_config, otherwise root can't login
+
 ```
 #PermitRootLogin without-password
 PermitRootLogin yes
@@ -39,12 +44,15 @@ PermitRootLogin yes
 
 1.2 disable apt-dail timer
 
+```
 root@debian9:~# systemctl disable apt-daily-upgrade.timer
 Removed /etc/systemd/system/timers.target.wants/apt-daily-upgrade.timer.
 root@debian9:~# systemctl disable apt-daily.timer
 Removed /etc/systemd/system/timers.target.wants/apt-daily.timer.
+```
 
 2. install basic package
+
 ```
 apt-get install sudo vim gcc git w3m curl
 apt-get install python-pip pkg-config libvirt-dev libxml-dev python-dev libffi-dev
@@ -69,6 +77,7 @@ pip install avocado-framework==36.4
 ```
 
 6. update timezone (Israel)
+
 ```
 root@debian:/etc# cat /etc/timezone 
 Asia/Jerusalem
