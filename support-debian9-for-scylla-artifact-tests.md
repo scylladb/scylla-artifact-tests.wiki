@@ -62,6 +62,7 @@ pip install -r https://raw.githubusercontent.com/avocado-framework/avocado/36lts
 ``
 
 5. install avocado
+
 ```
 apt-get install python-pip
 pip install avocado-framework==36.4
